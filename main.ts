@@ -81,10 +81,13 @@ function score(c: Candidate): number {
 
 function pickBest(candidates: Candidate[]): Candidate {
   let best = candidates[0];
+  let bestScore = score(best);
   for (const c of candidates.slice(1)) {
     const s = score(c);
-    const b = score(best);
-    if (s > b || (s === b && c.text.length < best.text.length)) best = c;
+    if (s > bestScore || (s === bestScore && c.text.length < best.text.length)) {
+      best = c;
+      bestScore = s;
+    }
   }
   return best;
 }
